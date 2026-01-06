@@ -1,8 +1,20 @@
-def call(String imageName, String registry) {
-    stage('Push Image') {
+def call(String imageName, String tag = 'latest') {
+ 
+    if (imageName.contains(':')) {
+        error "Invalid imageName '${imageName}'. Do not include tag."
+    }
+ 
+    withCredentials([usernamePassword(
+        credentialsId: 'dockerhub-creds',
+        usernameVariable: 'DOCKER_USER',
+        passwordVariable: 'DOCKER_PASS'
+    )]) {
+ 
         sh """
-        docker tag ${imageName}:${BUILD_NUMBER} ${registry}/${imageName}:${BUILD_NUMBER}
-        docker push ${registry}/${imageName}:${BUILD_NUMBER}
+            docker login -u ${DOCKER_USER} -p ${DOCKER_PASS}
+            docker tag ${imageName}:${tag} ${DOCKER_USER}/${imageName}:${tag}
+            docker push ${DOCKER_USER}/${imageName}:${tag}
         """
     }
 }
+ 

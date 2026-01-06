@@ -1,9 +1,7 @@
-def call(String status) {
-    stage('Slack Notification') {
-        slackSend(
-            channel: '#ci-cd',
-            color: status == 'SUCCESS' ? 'good' : 'danger',
-            message: "Build ${status}: Job ${env.JOB_NAME} #${env.BUILD_NUMBER}"
-        )
-    }
+def call(String message, String color='good') {
+    slackSend(
+        channel: '#ci-cd',
+        color: color,
+        message: message
+    )
 }

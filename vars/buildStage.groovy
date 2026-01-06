@@ -1,6 +1,11 @@
 def call() {
+ 
+    stage('Checkout') {
+        git branch: 'main',
+            url: 'https://github.com/yaswanth-1999/spring-boot-hello-world.git'
+    }
+ 
     stage('Build') {
-        echo 'Building the application...'
-        sh 'mvn clean package'
+        sh 'mvn clean install'
     }
 }

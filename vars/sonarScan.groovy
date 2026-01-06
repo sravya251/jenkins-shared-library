@@ -1,7 +1,10 @@
-def call() {
-    stage('SonarQube Scan') {
-        withSonarQubeEnv('sonarqube') {
-            sh 'mvn sonar:sonar'
+def call(String projectKey) {
+    stage('SonarQube Analysis') {
+        withSonarQubeEnv('SonarQube') {
+            sh """
+              mvn sonar:sonar \
+              -Dsonar.projectKey=${projectKey}
+            """
         }
     }
 }
